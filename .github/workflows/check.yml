@@ -1,0 +1,10 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  hello:
+    runs-on: pc-place-2gb
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "runner=$RUNNER_NAME"; uname -a; df -h / | tail -1
